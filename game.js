@@ -3,10 +3,19 @@ const config = {
     mapWidth: 20,
     mapHeight: 15,
     cellSize: 30,
+    cellGap: 1,
+    mapPadding: 8,
     startGold: 100,
     startLives: 20,
     maxWaves: 10
 };
+
+// 计算格子的实际位置（考虑padding和gap）
+function getCellPosition(x, y) {
+    const actualX = config.mapPadding + x * (config.cellSize + config.cellGap) + config.cellSize / 2;
+    const actualY = config.mapPadding + y * (config.cellSize + config.cellGap) + config.cellSize / 2;
+    return { x: actualX, y: actualY };
+}
 
 // 防御塔配置
 const towerTypes = {
@@ -218,14 +227,14 @@ function createMap() {
         }
     }
 
-    // 定义路径
+    // 定义路径 - 根据截图中的实际路径
     gameState.path = [
-        { x: 0, y: 7 }, { x: 1, y: 7 }, { x: 2, y: 7 }, { x: 3, y: 7 }, { x: 4, y: 7 },
-        { x: 4, y: 6 }, { x: 4, y: 5 }, { x: 4, y: 4 }, { x: 4, y: 3 },
-        { x: 5, y: 3 }, { x: 6, y: 3 }, { x: 7, y: 3 }, { x: 8, y: 3 },
-        { x: 8, y: 4 }, { x: 8, y: 5 }, { x: 8, y: 6 }, { x: 8, y: 7 }, { x: 8, y: 8 }, { x: 8, y: 9 },
-        { x: 9, y: 9 }, { x: 10, y: 9 }, { x: 11, y: 9 }, { x: 12, y: 9 },
-        { x: 12, y: 8 }, { x: 12, y: 7 }, { x: 12, y: 6 }, { x: 12, y: 5 },
+        { x: 0, y: 6 }, { x: 1, y: 6 }, { x: 2, y: 6 }, { x: 3, y: 6 }, { x: 4, y: 6 },
+        { x: 4, y: 5 }, { x: 4, y: 4 }, { x: 4, y: 3 }, { x: 4, y: 2 },
+        { x: 5, y: 2 }, { x: 6, y: 2 }, { x: 7, y: 2 }, { x: 8, y: 2 },
+        { x: 8, y: 3 }, { x: 8, y: 4 }, { x: 8, y: 5 }, { x: 8, y: 6 }, { x: 8, y: 7 }, { x: 8, y: 8 },
+        { x: 9, y: 8 }, { x: 10, y: 8 }, { x: 11, y: 8 }, { x: 12, y: 8 },
+        { x: 12, y: 7 }, { x: 12, y: 6 }, { x: 12, y: 5 },
         { x: 13, y: 5 }, { x: 14, y: 5 }, { x: 15, y: 5 }, { x: 16, y: 5 },
         { x: 16, y: 6 }, { x: 16, y: 7 }, { x: 16, y: 8 }, { x: 16, y: 9 }, { x: 16, y: 10 }, { x: 16, y: 11 },
         { x: 17, y: 11 }, { x: 18, y: 11 }, { x: 19, y: 11 }
@@ -616,6 +625,7 @@ function startNextWave() {
 function createEnemy(type) {
     const enemyConfig = enemyTypes[type];
     const startPoint = gameState.path[0];
+    const startPos = getCellPosition(startPoint.x, startPoint.y);
     
     // 创建敌人对象
     const enemy = {
@@ -626,8 +636,8 @@ function createEnemy(type) {
         speed: enemyConfig.speed,
         reward: enemyConfig.reward,
         armor: enemyConfig.armor,
-        x: startPoint.x * config.cellSize + config.cellSize / 2,
-        y: startPoint.y * config.cellSize + config.cellSize / 2,
+        x: startPos.x,
+        y: startPos.y,
         pathIndex: 0,
         slowed: false,
         slowTimer: 0
@@ -717,8 +727,9 @@ function updateEnemies(deltaTime) {
             const nextPathPoint = gameState.path[enemy.pathIndex + 1];
             
             // 计算目标位置
-            const targetX = nextPathPoint.x * config.cellSize + config.cellSize / 2;
-            const targetY = nextPathPoint.y * config.cellSize + config.cellSize / 2;
+            const targetPos = getCellPosition(nextPathPoint.x, nextPathPoint.y);
+            const targetX = targetPos.x;
+            const targetY = targetPos.y;
             
             // 计算方向和距离
             const dx = targetX - enemy.x;
@@ -797,11 +808,12 @@ function updateTowers(timestamp) {
 // 查找目标敌人
 function findTarget(tower) {
     const towerConfig = towerTypes[tower.type];
-    const rangeInPixels = tower.range * config.cellSize;
+    const rangeInPixels = tower.range * (config.cellSize + config.cellGap);
     
     // 塔的中心位置
-    const towerX = tower.x * config.cellSize + config.cellSize / 2;
-    const towerY = tower.y * config.cellSize + config.cellSize / 2;
+    const towerPos = getCellPosition(tower.x, tower.y);
+    const towerX = towerPos.x;
+    const towerY = towerPos.y;
     
     let closestEnemy = null;
     let closestDistance = Infinity;
@@ -859,8 +871,9 @@ function attackEnemy(tower, target) {
 
 // 创建投射物
 function createProjectile(tower, target, damage) {
-    const towerX = tower.x * config.cellSize + config.cellSize / 2;
-    const towerY = tower.y * config.cellSize + config.cellSize / 2;
+    const towerPos = getCellPosition(tower.x, tower.y);
+    const towerX = towerPos.x;
+    const towerY = towerPos.y;
     
     const projectile = {
         id: Date.now() + Math.random(),

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>麦田保卫战 - 塔防游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 游戏信息面板 -->
+        <div class="game-info">
+            <div class="info-item">
+                <span class="info-icon">💰</span>
+                <span class="info-label">金币:</span>
+                <span id="gold" class="info-value">100</span>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">❤️</span>
+                <span class="info-label">血量:</span>
+                <span id="lives" class="info-value">20</span>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">🌊</span>
+                <span class="info-label">波次:</span>
+                <span id="wave" class="info-value">0</span>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">🐛</span>
+                <span class="info-label">剩余虫子:</span>
+                <span id="enemies" class="info-value">0</span>
+            </div>
+        </div>
+
+        <!-- 游戏地图 -->
+        <div class="game-map" id="gameMap">
+            <!-- 地图格子将由JS动态生成 -->
+        </div>
+
+        <!-- 塔选择栏 -->
+        <div class="tower-selection">
+            <div class="tower-item" data-tower="scarecrow">
+                <div class="tower-icon">🌾</div>
+                <div class="tower-name">稻草人</div>
+                <div class="tower-cost">💰 50</div>
+                <div class="tower-desc">基础防御，攻速适中</div>
+            </div>
+            <div class="tower-item" data-tower="net">
+                <div class="tower-icon">🕸️</div>
+                <div class="tower-name">捕虫网</div>
+                <div class="tower-cost">💰 80</div>
+                <div class="tower-desc">范围攻击，可减速敌人</div>
+            </div>
+            <div class="tower-item" data-tower="sprayer">
+                <div class="tower-icon">🧪</div>
+                <div class="tower-name">喷药器</div>
+                <div class="tower-cost">💰 120</div>
+                <div class="tower-desc">高伤害，可穿透护甲</div>
+            </div>
+        </div>
+
+        <!-- 塔操作面板 -->
+        <div class="tower-panel" id="towerPanel">
+            <div class="panel-header">
+                <span id="panelTowerName">稻草人</span>
+                <span id="panelTowerLevel">等级 1</span>
+            </div>
+            <div class="panel-stats">
+                <div class="stat-item">
+                    <span class="stat-label">伤害:</span>
+                    <span id="panelDamage">10</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">范围:</span>
+                    <span id="panelRange">3</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">攻速:</span>
+                    <span id="panelSpeed">1.0</span>
+                </div>
+            </div>
+            <div class="panel-actions">
+                <button id="upgradeBtn" class="action-btn upgrade-btn">
+                    升级 💰 30
+                </button>
+                <button id="sellBtn" class="action-btn sell-btn">
+                    出售 💰 25
+                </button>
+            </div>
+            <button id="closePanel" class="close-panel">✕</button>
+        </div>
+
+        <!-- 开始/暂停按钮 -->
+        <div class="game-controls">
+            <button id="startWaveBtn" class="control-btn">
+                开始下一波
+            </button>
+            <button id="pauseBtn" class="control-btn">
+                暂停
+            </button>
+        </div>
+
+        <!-- 游戏结束/胜利界面 -->
+        <div class="game-over" id="gameOver">
+            <div class="game-over-content">
+                <h2 id="gameOverTitle">游戏结束</h2>
+                <p id="gameOverMessage">虫子吃光了所有麦子！</p>
+                <button id="restartBtn" class="control-btn">
+                    重新开始
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

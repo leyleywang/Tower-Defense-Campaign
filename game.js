@@ -2,7 +2,7 @@
 const config = {
     mapWidth: 20,
     mapHeight: 15,
-    cellSize: 40,
+    cellSize: 30,
     startGold: 100,
     startLives: 20,
     maxWaves: 10
@@ -143,6 +143,9 @@ let towerPanelEl;
 let gameOverEl;
 let startWaveBtn;
 let pauseBtn;
+let waveNotificationEl;
+let notificationTitleEl;
+let notificationMessageEl;
 
 // 游戏循环变量
 let gameLoopId;
@@ -160,6 +163,9 @@ function initGame() {
     gameOverEl = document.getElementById('gameOver');
     startWaveBtn = document.getElementById('startWaveBtn');
     pauseBtn = document.getElementById('pauseBtn');
+    waveNotificationEl = document.getElementById('waveNotification');
+    notificationTitleEl = document.getElementById('notificationTitle');
+    notificationMessageEl = document.getElementById('notificationMessage');
 
     // 重置游戏状态
     resetGameState();
@@ -548,6 +554,9 @@ function startNextWave() {
         return;
     }
     
+    // 显示波次开始提示
+    showWaveNotification('波次开始', '第 ' + gameState.currentWave + ' 波来袭！');
+    
     // 标记波次开始
     gameState.isWaveActive = true;
     
@@ -631,8 +640,8 @@ function createEnemy(type) {
     const enemyEl = document.createElement('div');
     enemyEl.className = 'enemy';
     enemyEl.id = 'enemy-' + enemy.id;
-    enemyEl.style.left = enemy.x - 15 + 'px';
-    enemyEl.style.top = enemy.y - 15 + 'px';
+    enemyEl.style.left = enemy.x - 12 + 'px';
+    enemyEl.style.top = enemy.y - 12 + 'px';
     enemyEl.style.backgroundColor = enemyConfig.color;
     enemyEl.textContent = enemyConfig.icon;
     
@@ -733,8 +742,8 @@ function updateEnemies(deltaTime) {
             // 更新DOM位置
             const enemyEl = document.getElementById('enemy-' + enemy.id);
             if (enemyEl) {
-                enemyEl.style.left = enemy.x - 15 + 'px';
-                enemyEl.style.top = enemy.y - 15 + 'px';
+                enemyEl.style.left = enemy.x - 12 + 'px';
+                enemyEl.style.top = enemy.y - 12 + 'px';
             }
         } else {
             // 敌人到达终点，扣除生命值
@@ -1009,6 +1018,9 @@ function checkWaveEnd() {
         if (gameState.currentWave >= config.maxWaves) {
             gameVictory();
         } else {
+            // 显示波次结束提示
+            showWaveNotification('波次完成', '第 ' + gameState.currentWave + ' 波已清除！获得 20 金币奖励！');
+            
             // 可以添加波次奖励
             gameState.gold += 20; // 波次奖励
             updateUI();
@@ -1050,6 +1062,25 @@ function gameVictory() {
 function togglePause() {
     gameState.isPaused = !gameState.isPaused;
     pauseBtn.textContent = gameState.isPaused ? '继续' : '暂停';
+}
+
+// 显示波次提示
+function showWaveNotification(title, message) {
+    if (!waveNotificationEl || !notificationTitleEl || !notificationMessageEl) {
+        return;
+    }
+    
+    // 设置提示内容
+    notificationTitleEl.textContent = title;
+    notificationMessageEl.textContent = message;
+    
+    // 显示提示
+    waveNotificationEl.classList.add('active');
+    
+    // 2秒后自动隐藏
+    setTimeout(() => {
+        waveNotificationEl.classList.remove('active');
+    }, 2000);
 }
 
 // 重新开始游戏

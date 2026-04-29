@@ -18,14 +18,15 @@ body {
     background-color: #ffffff;
     border-radius: 15px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    padding: 15px;
+    padding: 10px;
     max-width: 1200px;
     width: 100%;
     position: relative;
     display: flex;
     flex-direction: column;
-    height: 100vh;
+    height: auto;
     max-height: 100vh;
+    overflow: visible;
 }
 
 /* 游戏信息面板 */
@@ -70,12 +71,13 @@ body {
     background-color: #8BC34A;
     padding: 8px;
     border-radius: 8px;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
     position: relative;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    flex: 1;
-    overflow: hidden;
+    flex-shrink: 0;
+    overflow: visible;
     align-self: center;
+    width: fit-content;
 }
 
 .cell {
@@ -146,60 +148,63 @@ body {
 .tower-selection {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 10px;
-    gap: 8px;
+    margin-bottom: 8px;
+    gap: 6px;
+    flex-wrap: nowrap;
 }
 
 .tower-item {
     flex: 1;
+    min-width: 0;
     background: linear-gradient(135deg, #FFE0B2 0%, #FFCC80 100%);
     border: 2px solid #FF9800;
-    border-radius: 8px;
-    padding: 8px;
+    border-radius: 6px;
+    padding: 6px;
     text-align: center;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 70px;
+    min-height: 50px;
 }
 
 .tower-item:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
     border-color: #E65100;
 }
 
 .tower-item.selected {
     background: linear-gradient(135deg, #FFCC80 0%, #FFB74D 100%);
     border-color: #E65100;
-    transform: translateY(-2px);
-    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
 }
 
 .tower-icon {
-    font-size: 22px;
-    margin-bottom: 3px;
+    font-size: 18px;
+    margin-bottom: 2px;
 }
 
 .tower-name {
     font-weight: bold;
-    font-size: 12px;
+    font-size: 10px;
     color: #333;
-    margin-bottom: 2px;
+    margin-bottom: 1px;
+    white-space: nowrap;
 }
 
 .tower-cost {
-    font-size: 10px;
+    font-size: 9px;
     color: #795548;
     margin-bottom: 0;
 }
 
 .tower-desc {
-    font-size: 10px;
+    font-size: 8px;
     color: #666;
     display: none;
 }
@@ -316,19 +321,19 @@ body {
 .game-controls {
     display: flex;
     justify-content: center;
-    gap: 15px;
-    margin-bottom: 5px;
+    gap: 10px;
+    margin-bottom: 3px;
 }
 
 .control-btn {
-    padding: 8px 20px;
+    padding: 6px 15px;
     border: none;
-    border-radius: 20px;
-    font-size: 14px;
+    border-radius: 15px;
+    font-size: 12px;
     font-weight: bold;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 #startWaveBtn {
@@ -338,7 +343,7 @@ body {
 
 #startWaveBtn:hover {
     background: linear-gradient(135deg, #F57C00 0%, #FF9800 100%);
-    transform: translateY(-2px);
+    transform: translateY(-1px);
 }
 
 #pauseBtn {
@@ -348,7 +353,7 @@ body {
 
 #pauseBtn:hover {
     background: linear-gradient(135deg, #757575 0%, #9E9E9E 100%);
-    transform: translateY(-2px);
+    transform: translateY(-1px);
 }
 
 /* 游戏结束界面 */
@@ -592,7 +597,8 @@ body {
     }
     
     .tower-selection {
-        flex-direction: column;
+        flex-direction: row;
+        flex-wrap: nowrap;
     }
     
     .game-map {
